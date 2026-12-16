@@ -1,18 +1,18 @@
 module github.com/mlange-42/go-ecs-benchmarks
 
-go 1.27.0
+go 1.27.5
 
 require (
-	github.com/akmonengine/volt v1.7.0
-	github.com/kjkrol/goke/v3 v3.1.0
-	github.com/kjkrol/uid v0.3.0
+	github.com/akmonengine/volt v1.9.0
+	github.com/kjkrol/goke/v3 v3.9.1
+	github.com/kjkrol/uid v1.3.1
 	github.com/marioolofo/go-gameengine-ecs v0.9.0
 	github.com/mlange-42/arche v0.15.3
-	github.com/mlange-42/ark v0.8.3
+	github.com/mlange-42/ark v0.8.4
 	github.com/shirou/gopsutil/v4 v4.25.2
 	github.com/stretchr/testify v1.11.1
 	github.com/unitoftime/ecs v0.0.3
-	github.com/yohamta/donburi v1.15.7
+	github.com/yohamta/donburi v1.15.8
 )
 
 require (
