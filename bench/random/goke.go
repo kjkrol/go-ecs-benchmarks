@@ -37,9 +37,9 @@ func runGOKe(b *testing.B, n int) {
 	cursor := query.Cursor()
 	for range b.N {
 		for _, e := range entities {
-			query.Seek(e)
-			pos := pos.At(cursor)
-			sum += pos.X
+			if query.SeekH(e) || query.Seek(e) {
+				sum += pos.At(cursor).X
+			}
 		}
 	}
 	b.StopTimer()

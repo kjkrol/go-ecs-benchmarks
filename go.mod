@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/akmonengine/volt v1.9.0
-	github.com/kjkrol/goke/v3 v3.9.1
+	github.com/kjkrol/goke/v3 v3.10.0
 	github.com/kjkrol/uid v1.3.1
 	github.com/marioolofo/go-gameengine-ecs v0.9.0
 	github.com/mlange-42/arche v0.15.3
