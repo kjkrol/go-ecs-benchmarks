@@ -8,12 +8,12 @@ Comparative benchmarks for Go Entity Component System (ECS) implementations.
 
 | ECS | Tested | Latest | Activity |
 |-----|--------|--------|----------|
-| [Ark](https://github.com/mlange-42/ark) | v0.8.3 | ![GitHub Tag](https://img.shields.io/github/v/tag/mlange-42/ark?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/mlange-42/ark?label=date) | ![Last commit](https://img.shields.io/github/last-commit/mlange-42/ark) |
-| [Donburi](https://github.com/yohamta0/donburi-ecs) | v1.15.7 | ![GitHub Tag](https://img.shields.io/github/v/tag/yohamta0/donburi-ecs?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/yohamta0/donburi-ecs?label=date) | ![Last commit](https://img.shields.io/github/last-commit/yohamta0/donburi-ecs) |
+| [Ark](https://github.com/mlange-42/ark) | v0.8.4 | ![GitHub Tag](https://img.shields.io/github/v/tag/mlange-42/ark?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/mlange-42/ark?label=date) | ![Last commit](https://img.shields.io/github/last-commit/mlange-42/ark) |
+| [Donburi](https://github.com/yohamta0/donburi-ecs) | v1.15.8 | ![GitHub Tag](https://img.shields.io/github/v/tag/yohamta0/donburi-ecs?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/yohamta0/donburi-ecs?label=date) | ![Last commit](https://img.shields.io/github/last-commit/yohamta0/donburi-ecs) |
 | [go‑gameengine‑ecs](https://github.com/marioolofo/go-gameengine-ecs) | v0.9.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/marioolofo/go-gameengine-ecs?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/marioolofo/go-gameengine-ecs?label=date) | ![Last commit](https://img.shields.io/github/last-commit/marioolofo/go-gameengine-ecs) |
-| [GOKe](https://github.com/kjkrol/goke) | v3.1.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/kjkrol/goke?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/kjkrol/goke?label=date) | ![Last commit](https://img.shields.io/github/last-commit/kjkrol/goke) |
+| [GOKe](https://github.com/kjkrol/goke) | v3.10.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/kjkrol/goke?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/kjkrol/goke?label=date) | ![Last commit](https://img.shields.io/github/last-commit/kjkrol/goke) |
 | [unitoftime/ecs](https://github.com/unitoftime/ecs) | v0.0.3 | ![GitHub Tag](https://img.shields.io/github/v/tag/unitoftime/ecs?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/unitoftime/ecs?label=date) | ![Last commit](https://img.shields.io/github/last-commit/unitoftime/ecs) |
-| [Volt](https://github.com/akmonengine/volt) | v1.7.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/akmonengine/volt?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/akmonengine/volt?label=date) | ![Last commit](https://img.shields.io/github/last-commit/akmonengine/volt) |
+| [Volt](https://github.com/akmonengine/volt) | v1.9.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/akmonengine/volt?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/akmonengine/volt?label=date) | ![Last commit](https://img.shields.io/github/last-commit/akmonengine/volt) |
 
 Candidates are always displayed in alphabetical order.
 
@@ -41,8 +41,8 @@ Open an issue if you want a version update.
 
 ## Benchmarks
 
-Last run: Fri, 21 Aug 2026 21:48:28 UTC  
-CPU: INTEL(R) XEON(R) PLATINUM 8573C
+Last run: Wed, 16 Dec 2026 19:59:07 UTC  
+CPU: Intel(R) Xeon(R) 6975P-C
 
 
 For each benchmark, the left plot panel and the table show the time spent per entity,
@@ -52,6 +52,8 @@ Note that the Y axis has logarithmic scale in all plots.
 So doubled bar or line height is not doubled time!
 
 All components used in the benchmarks have two `float64` fields.
+Where components are created or added, every candidate writes the same non-zero values into them,
+as part of the measured time.
 The initial capacity of the world is set to 1024 where this is supported.
 
 ### Query
@@ -65,15 +67,15 @@ The initial capacity of the world is set to 1024 where this is supported.
 
 | N | Ark | Ark (tables) | Donburi | ggecs | GOKe | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 59.79ns | 59.16ns | 51.44ns | 36.76ns | 11.56ns | 10.08ns | 62.92ns |
-| 4 | 16.72ns | 14.97ns | 23.86ns | 10.80ns | 3.46ns | 4.03ns | 16.46ns |
-| 16 | 4.76ns | 4.02ns | 17.53ns | 4.72ns | 1.26ns | 2.42ns | 4.86ns |
-| 64 | 2.60ns | 1.52ns | 16.23ns | 3.53ns | 0.76ns | 2.15ns | 2.19ns |
-| 256 | 1.26ns | 0.75ns | 15.56ns | 3.02ns | 0.54ns | 2.27ns | 1.36ns |
-| 1k | 1.07ns | 0.57ns | 15.45ns | 2.97ns | 0.50ns | 1.95ns | 1.25ns |
-| 16k | 1.09ns | 0.70ns | 17.60ns | 3.20ns | 0.68ns | 1.93ns | 1.13ns |
-| 256k | 1.39ns | 1.12ns | 17.18ns | 3.05ns | 1.16ns | 2.14ns | 1.33ns |
-| 1M | 1.52ns | 1.08ns | 25.83ns | 2.94ns | 1.17ns | 2.17ns | 1.38ns |
+| 1 | 58.85ns | 63.09ns | 67.73ns | 46.30ns | 19.95ns | 13.02ns | 15.24ns |
+| 4 | 18.99ns | 16.09ns | 33.65ns | 14.02ns | 5.71ns | 5.47ns | 4.66ns |
+| 16 | 5.43ns | 4.38ns | 24.83ns | 6.33ns | 1.85ns | 3.20ns | 2.17ns |
+| 64 | 2.51ns | 1.61ns | 22.77ns | 4.83ns | 0.92ns | 2.81ns | 1.57ns |
+| 256 | 1.61ns | 0.94ns | 22.42ns | 4.15ns | 0.73ns | 2.59ns | 1.56ns |
+| 1k | 1.38ns | 0.76ns | 22.34ns | 4.15ns | 0.68ns | 2.51ns | 1.47ns |
+| 16k | 1.46ns | 0.93ns | 26.26ns | 4.01ns | 0.91ns | 2.50ns | 1.49ns |
+| 256k | 1.56ns | 1.11ns | 22.73ns | 3.91ns | 1.14ns | 2.53ns | 1.53ns |
+| 1M | 1.59ns | 1.12ns | 29.51ns | 3.85ns | 1.17ns | 2.55ns | 1.54ns |
 
 
 > **Note:** Donburi, unitoftime/ecs, and Volt use a callback-based approach for their query loops.
@@ -94,15 +96,15 @@ Each of these `N` entities has some combination of components
 
 | N | Ark | Ark (tables) | Donburi | GOKe | ggecs | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 57.15ns | 59.05ns | 49.64ns | 12.08ns | 40.94ns | 9.96ns | 66.58ns |
-| 4 | 20.79ns | 24.97ns | 31.45ns | 10.50ns | 13.01ns | 8.77ns | 58.19ns |
-| 16 | 13.29ns | 18.61ns | 27.30ns | 9.33ns | 7.57ns | 12.98ns | 50.92ns |
-| 64 | 7.32ns | 9.66ns | 20.77ns | 5.01ns | 5.11ns | 7.87ns | 26.47ns |
-| 256 | 3.56ns | 3.35ns | 18.78ns | 2.46ns | 3.83ns | 3.74ns | 7.67ns |
-| 1k | 1.90ns | 1.33ns | 15.97ns | 1.03ns | 3.28ns | 2.37ns | 3.32ns |
-| 16k | 1.12ns | 0.74ns | 23.30ns | 0.72ns | 3.12ns | 1.98ns | 1.25ns |
-| 256k | 1.44ns | 1.12ns | 26.54ns | 1.21ns | 2.89ns | 2.17ns | 1.41ns |
-| 1M | 1.41ns | 1.08ns | 64.88ns | 1.23ns | 2.86ns | 2.18ns | 1.40ns |
+| 1 | 55.95ns | 59.70ns | 67.94ns | 19.52ns | 47.14ns | 13.07ns | 15.48ns |
+| 4 | 22.33ns | 28.22ns | 45.09ns | 16.49ns | 15.87ns | 11.51ns | 7.28ns |
+| 16 | 16.81ns | 22.54ns | 39.84ns | 14.81ns | 10.34ns | 16.58ns | 5.68ns |
+| 64 | 9.27ns | 11.30ns | 30.19ns | 7.69ns | 7.20ns | 10.03ns | 3.56ns |
+| 256 | 4.71ns | 4.28ns | 24.89ns | 3.03ns | 4.91ns | 4.79ns | 1.96ns |
+| 1k | 2.68ns | 1.68ns | 22.85ns | 1.42ns | 4.26ns | 3.08ns | 1.55ns |
+| 16k | 1.44ns | 0.97ns | 26.40ns | 0.95ns | 3.89ns | 2.57ns | 1.45ns |
+| 256k | 1.56ns | 1.12ns | 31.38ns | 1.27ns | 3.75ns | 2.54ns | 1.48ns |
+| 1M | 1.56ns | 1.12ns | 67.71ns | 1.27ns | 3.54ns | 2.50ns | 1.45ns |
 
 
 > **Note:** Donburi, unitoftime/ecs, and Volt use a callback-based approach for their query loops.
@@ -123,15 +125,15 @@ Another `4 * N` entities with `Position` and some combination of 8 components
 
 | N | Ark | Ark (tables) | Donburi | ggecs | GOKe | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 57.05ns | 65.85ns | 52.01ns | 46.78ns | 11.52ns | 10.16ns | 81.13ns |
-| 4 | 16.66ns | 14.68ns | 23.90ns | 20.41ns | 3.67ns | 5.59ns | 45.22ns |
-| 16 | 4.76ns | 4.12ns | 17.90ns | 12.36ns | 1.31ns | 2.79ns | 33.22ns |
-| 64 | 2.31ns | 1.46ns | 16.22ns | 11.34ns | 0.79ns | 2.47ns | 30.97ns |
-| 256 | 1.41ns | 0.77ns | 15.64ns | 5.04ns | 0.56ns | 2.16ns | 8.73ns |
-| 1k | 1.06ns | 0.58ns | 17.50ns | 3.47ns | 0.50ns | 1.95ns | 2.97ns |
-| 16k | 1.07ns | 0.71ns | 16.70ns | 2.87ns | 0.69ns | 1.93ns | 1.20ns |
-| 256k | 1.49ns | 1.09ns | 17.53ns | 2.88ns | 1.17ns | 2.28ns | 1.33ns |
-| 1M | 1.45ns | 1.08ns | 19.10ns | 2.93ns | 1.15ns | 2.22ns | 1.35ns |
+| 1 | 60.35ns | 61.75ns | 68.34ns | 55.28ns | 19.61ns | 12.78ns | 14.86ns |
+| 4 | 19.01ns | 15.81ns | 33.30ns | 22.18ns | 5.55ns | 7.14ns | 4.42ns |
+| 16 | 5.43ns | 4.31ns | 25.03ns | 14.32ns | 1.85ns | 3.78ns | 2.03ns |
+| 64 | 2.41ns | 1.60ns | 22.26ns | 14.21ns | 0.91ns | 2.92ns | 1.60ns |
+| 256 | 1.56ns | 0.95ns | 22.11ns | 6.35ns | 0.72ns | 2.61ns | 1.54ns |
+| 1k | 1.30ns | 0.75ns | 21.87ns | 4.66ns | 0.67ns | 2.55ns | 1.49ns |
+| 16k | 1.43ns | 0.92ns | 22.34ns | 3.66ns | 0.90ns | 2.45ns | 1.48ns |
+| 256k | 1.57ns | 1.09ns | 22.88ns | 3.69ns | 1.14ns | 2.49ns | 1.51ns |
+| 1M | 1.62ns | 1.10ns | 23.66ns | 3.71ns | 1.14ns | 2.50ns | 1.49ns |
 
 
 > **Note:** Donburi, unitoftime/ecs, and Volt use a callback-based approach for their query loops.
@@ -150,20 +152,20 @@ All entities are collected into a slice, and the slice is shuffled.
 
 | N | Ark | Donburi | GOKe | ggecs | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2.84ns | 8.05ns | 2.96ns | 8.20ns | 34.91ns | 14.06ns |
-| 4 | 3.10ns | 7.96ns | 3.10ns | 8.46ns | 34.58ns | 13.84ns |
-| 16 | 4.35ns | 7.93ns | 3.66ns | 13.12ns | 35.08ns | 13.77ns |
-| 64 | 2.84ns | 8.03ns | 3.13ns | 13.78ns | 37.39ns | 13.88ns |
-| 256 | 2.85ns | 8.36ns | 3.09ns | 13.46ns | 39.04ns | 13.77ns |
-| 1k | 2.93ns | 11.45ns | 3.27ns | 16.78ns | 40.81ns | 13.76ns |
-| 16k | 6.46ns | 38.97ns | 5.58ns | 28.62ns | 60.72ns | 18.62ns |
-| 256k | 9.08ns | 180.70ns | 14.22ns | 117.61ns | 176.19ns | 35.91ns |
-| 1M | 47.92ns | 260.90ns | 51.08ns | 165.57ns | 241.18ns | 124.68ns |
+| 1 | 1.36ns | 4.79ns | 1.93ns | 5.16ns | 23.87ns | 4.50ns |
+| 4 | 1.35ns | 4.64ns | 1.79ns | 5.51ns | 23.63ns | 4.45ns |
+| 16 | 1.36ns | 5.11ns | 1.87ns | 7.96ns | 23.74ns | 4.40ns |
+| 64 | 1.34ns | 4.77ns | 1.88ns | 8.34ns | 26.85ns | 4.51ns |
+| 256 | 1.38ns | 4.75ns | 1.80ns | 8.11ns | 27.69ns | 4.44ns |
+| 1k | 1.35ns | 5.48ns | 1.88ns | 9.69ns | 27.47ns | 4.37ns |
+| 16k | 1.80ns | 10.59ns | 2.30ns | 12.27ns | 32.96ns | 4.99ns |
+| 256k | 3.44ns | 49.90ns | 4.03ns | 33.27ns | 132.21ns | 8.79ns |
+| 1M | 25.40ns | 148.57ns | 34.24ns | 125.12ns | 299.13ns | 66.28ns |
 
 
 ### Create entities
 
-- Create `N` entities with components `Position` and `Velocity`.
+- Create `N` entities with components `Position` and `Velocity`, and set their values.
 
 The operation is performed once before benchmarking,
 to exclude memory allocation, archetype creation etc.
@@ -173,20 +175,20 @@ See the benchmark below for entity creation with allocation.
 
 | N | Ark | Ark (batch) | Donburi | ggecs | GOKe | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 179.94ns | 175.45ns | 991.84ns | 257.70ns | 175.20ns | 334.01ns | 469.15ns |
-| 4 | 71.06ns | 51.08ns | 509.31ns | 143.51ns | 47.52ns | 194.85ns | 244.46ns |
-| 16 | 45.76ns | 19.90ns | 337.48ns | 160.20ns | 16.07ns | 161.63ns | 162.27ns |
-| 64 | 40.92ns | 14.16ns | 229.91ns | 131.52ns | 6.80ns | 139.47ns | 115.30ns |
-| 256 | 30.44ns | 13.27ns | 196.29ns | 93.92ns | 5.45ns | 107.22ns | 73.12ns |
-| 1k | 29.76ns | 12.15ns | 182.12ns | 90.58ns | 4.63ns | 273.57ns | 76.12ns |
-| 16k | 23.60ns | 8.80ns | 193.90ns | 94.80ns | 8.68ns | 276.95ns | 73.82ns |
-| 256k | 25.19ns | 8.72ns | 194.94ns | 196.40ns | 10.81ns | 463.05ns | 72.84ns |
-| 1M | 25.36ns | 9.23ns | 168.86ns | 211.85ns | 13.56ns | 480.03ns | 71.94ns |
+| 1 | 475.65ns | 505.51ns | 1.42us | 629.01ns | 447.59ns | 670.00ns | 715.30ns |
+| 4 | 171.43ns | 135.91ns | 510.58ns | 268.20ns | 125.31ns | 258.59ns | 249.68ns |
+| 16 | 72.29ns | 49.84ns | 299.36ns | 221.95ns | 42.09ns | 157.47ns | 127.31ns |
+| 64 | 44.30ns | 22.57ns | 271.74ns | 159.04ns | 13.71ns | 141.73ns | 85.01ns |
+| 256 | 40.41ns | 16.77ns | 208.16ns | 144.32ns | 7.40ns | 94.16ns | 64.35ns |
+| 1k | 31.62ns | 15.70ns | 197.47ns | 155.89ns | 5.71ns | 269.78ns | 54.86ns |
+| 16k | 28.09ns | 13.52ns | 209.30ns | 165.59ns | 8.14ns | 281.33ns | 51.05ns |
+| 256k | 28.15ns | 13.41ns | 211.09ns | 168.47ns | 9.90ns | 329.10ns | 51.12ns |
+| 1M | 29.13ns | 13.73ns | 189.38ns | 244.78ns | 9.61ns | 454.04ns | 50.24ns |
 
 
 ### Create entities, allocating
 
-- Create `N` entities with components `Position` and `Velocity`.
+- Create `N` entities with components `Position` and `Velocity`, and set their values.
 
 Each round is performed on a fresh world.
 This reflects the creation of the first entities with a certain components set in your game or application.
@@ -199,20 +201,20 @@ which is handled differently by different implementations.
 
 | N | Ark | Ark (batch) | Donburi | GOKe | ggecs | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 9.18us | 9.33us | 5.84us | 90.03ns | 19.71us | 3.44us | 2.04us |
-| 4 | 2.36us | 2.33us | 1.72us | 88.16ns | 4.50us | 1.19us | 810.46ns |
-| 16 | 636.81ns | 596.54ns | 721.39ns | 58.71ns | 1.28us | 475.51ns | 329.60ns |
-| 64 | 186.66ns | 153.98ns | 395.64ns | 65.85ns | 498.43ns | 267.52ns | 182.96ns |
-| 256 | 70.56ns | 53.45ns | 285.43ns | 52.63ns | 315.50ns | 200.83ns | 125.45ns |
-| 1k | 38.32ns | 23.51ns | 277.38ns | 58.49ns | 149.86ns | 160.65ns | 101.08ns |
-| 16k | 48.66ns | 39.29ns | 401.29ns | 68.05ns | 233.62ns | 182.10ns | 123.20ns |
-| 256k | 61.76ns | 39.38ns | 474.32ns | 56.99ns | 652.15ns | 259.82ns | 136.58ns |
-| 1M | 51.18ns | 36.64ns | 433.97ns | 56.68ns | 2.00us | 344.44ns | 136.67ns |
+| 1 | 15.64us | 15.89us | 7.47us | 5.78us | 18.27us | 3.74us | 3.71us |
+| 4 | 4.18us | 4.10us | 2.34us | 1.39us | 5.54us | 1.29us | 1.25us |
+| 16 | 1.07us | 1.11us | 1.14us | 412.21ns | 1.73us | 568.46ns | 442.88ns |
+| 64 | 301.49ns | 279.95ns | 497.29ns | 121.36ns | 661.18ns | 360.23ns | 197.37ns |
+| 256 | 109.91ns | 90.06ns | 381.17ns | 48.35ns | 398.69ns | 252.94ns | 141.71ns |
+| 1k | 68.69ns | 46.70ns | 334.93ns | 43.84ns | 295.59ns | 277.41ns | 141.36ns |
+| 16k | 66.69ns | 58.79ns | 386.87ns | 17.40ns | 324.75ns | 205.78ns | 124.39ns |
+| 256k | 87.31ns | 51.69ns | 508.82ns | 14.47ns | 790.93ns | 311.88ns | 152.78ns |
+| 1M | 68.54ns | 36.82ns | 473.79ns | 27.99ns | 1.59us | 335.15ns | 177.19ns |
 
 
 ### Create large entities
 
-- Create `N` entities with 10 components `C1`, ..., `C10`.
+- Create `N` entities with 10 components `C1`, ..., `C10`, and set their values.
 
 The operation is performed once before benchmarking,
 to exclude things like archetype creation and memory allocation.
@@ -221,22 +223,22 @@ to exclude things like archetype creation and memory allocation.
 
 | N | Ark | Ark (batch) | Donburi | ggecs | GOKe | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 179.69ns | 169.51ns | 1.85us | 346.60ns | 182.97ns | 518.08ns | 2.16us |
-| 4 | 72.04ns | 50.23ns | 1.07us | 237.84ns | 51.14ns | 442.95ns | 1.66us |
-| 16 | 48.69ns | 20.25ns | 851.23ns | 281.21ns | 16.15ns | 318.45ns | 1.30us |
-| 64 | 41.05ns | 13.76ns | 613.56ns | 159.59ns | 6.84ns | 291.21ns | 894.73ns |
-| 256 | 39.23ns | 11.84ns | 539.85ns | 135.60ns | 5.87ns | 205.10ns | 817.21ns |
-| 1k | 26.32ns | 10.02ns | 546.31ns | 137.61ns | 22.55ns | 427.09ns | 791.10ns |
-| 16k | 24.49ns | 8.79ns | 621.91ns | 146.35ns | 22.14ns | 530.53ns | 796.29ns |
-| 256k | 24.85ns | 8.90ns | 543.08ns | 249.92ns | 24.43ns | 616.20ns | 782.94ns |
-| 1M | 24.93ns | 9.27ns | 623.29ns | 261.40ns | 28.69ns | 629.36ns | 791.34ns |
+| 1 | 513.38ns | 578.57ns | 2.21us | 815.57ns | 573.49ns | 990.49ns | 2.48us |
+| 4 | 188.24ns | 186.62ns | 1.29us | 489.91ns | 145.59ns | 463.07ns | 1.09us |
+| 16 | 86.20ns | 65.36ns | 1.11us | 485.36ns | 40.26ns | 279.44ns | 851.40ns |
+| 64 | 73.71ns | 37.30ns | 877.35ns | 390.11ns | 20.53ns | 251.89ns | 576.20ns |
+| 256 | 64.43ns | 35.03ns | 811.65ns | 402.79ns | 13.40ns | 217.27ns | 488.32ns |
+| 1k | 55.29ns | 33.17ns | 821.10ns | 438.63ns | 27.39ns | 462.57ns | 492.75ns |
+| 16k | 52.89ns | 29.10ns | 841.72ns | 441.11ns | 27.54ns | 484.57ns | 478.83ns |
+| 256k | 52.69ns | 29.32ns | 810.66ns | 490.68ns | 39.79ns | 542.60ns | 480.68ns |
+| 1M | 52.65ns | 30.32ns | 812.52ns | 543.11ns | 64.57ns | 652.44ns | 476.76ns |
 
 
 ### Add/remove component
 
 `N` entities with component `Position`.
 
-- Add `Velocity` to all entities.
+- Add `Velocity` to all entities, and set its value.
 - Remove `Velocity` from all entities.
 
 One iteration is performed before the benchmarking starts, to exclude memory allocation.
@@ -245,22 +247,22 @@ One iteration is performed before the benchmarking starts, to exclude memory all
 
 | N | Ark | Ark (batch) | Donburi | ggecs | GOKe | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 97.57ns | 167.68ns | 399.10ns | 416.70ns | 472.89ns | 342.68ns | 259.53ns |
-| 4 | 107.20ns | 45.52ns | 405.35ns | 419.92ns | 130.79ns | 338.46ns | 266.61ns |
-| 16 | 107.08ns | 17.76ns | 402.16ns | 451.89ns | 44.01ns | 348.94ns | 265.20ns |
-| 64 | 106.93ns | 10.75ns | 403.83ns | 452.29ns | 22.76ns | 350.81ns | 265.18ns |
-| 256 | 105.62ns | 8.70ns | 396.26ns | 452.83ns | 16.87ns | 360.57ns | 262.34ns |
-| 1k | 104.14ns | 8.70ns | 400.32ns | 467.81ns | 17.14ns | 733.56ns | 261.68ns |
-| 16k | 103.57ns | 9.49ns | 432.37ns | 506.61ns | 35.74ns | 793.13ns | 263.08ns |
-| 256k | 104.54ns | 10.61ns | 405.65ns | 820.63ns | 44.41ns | 1.24us | 253.50ns |
-| 1M | 103.61ns | 11.74ns | 407.66ns | 939.90ns | 46.10ns | 1.41us | 254.93ns |
+| 1 | 55.58ns | 94.63ns | 195.39ns | 230.54ns | 253.13ns | 210.22ns | 86.11ns |
+| 4 | 62.25ns | 26.60ns | 212.31ns | 242.83ns | 69.57ns | 211.55ns | 89.77ns |
+| 16 | 61.60ns | 10.60ns | 211.38ns | 272.98ns | 24.25ns | 215.44ns | 80.83ns |
+| 64 | 60.19ns | 6.22ns | 200.79ns | 245.72ns | 10.60ns | 225.74ns | 78.78ns |
+| 256 | 60.68ns | 5.52ns | 202.94ns | 249.36ns | 7.67ns | 234.75ns | 80.33ns |
+| 1k | 58.92ns | 4.78ns | 202.07ns | 267.39ns | 8.14ns | 541.23ns | 84.56ns |
+| 16k | 60.50ns | 5.21ns | 236.60ns | 277.15ns | 17.74ns | 592.27ns | 79.77ns |
+| 256k | 61.91ns | 6.18ns | 214.76ns | 352.95ns | 21.94ns | 819.33ns | 79.46ns |
+| 1M | 62.58ns | 6.59ns | 224.86ns | 622.58ns | 26.00ns | 1.23us | 78.42ns |
 
 
 ### Add/remove component, large entity
 
 `N` entities with component `Position` and 10 further components `C1`, ..., `C10`.
 
-- Add `Velocity` to all entities.
+- Add `Velocity` to all entities, and set its value.
 - Remove `Velocity` from all entities.
 
 One iteration is performed before the benchmarking starts, to exclude memory allocation.
@@ -269,15 +271,15 @@ One iteration is performed before the benchmarking starts, to exclude memory all
 
 | N | Ark | Ark (batch) | Donburi | ggecs | GOKe | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 337.06ns | 440.33ns | 1.11us | 843.89ns | 651.69ns | 834.47ns | 1.39us |
-| 4 | 385.52ns | 122.62ns | 1.14us | 870.82ns | 179.78ns | 853.43ns | 1.36us |
-| 16 | 389.82ns | 47.93ns | 1.12us | 890.39ns | 65.20ns | 827.53ns | 1.34us |
-| 64 | 392.16ns | 25.45ns | 1.11us | 868.04ns | 37.36ns | 873.81ns | 1.34us |
-| 256 | 381.17ns | 22.10ns | 1.10us | 880.77ns | 38.00ns | 910.07ns | 1.33us |
-| 1k | 414.88ns | 20.55ns | 1.17us | 898.10ns | 89.89ns | 1.47us | 1.38us |
-| 16k | 434.18ns | 22.26ns | 1.26us | 1.09us | 117.90ns | 1.58us | 1.54us |
-| 256k | 538.60ns | 45.43ns | 1.33us | 1.55us | 138.98ns | 2.03us | 1.58us |
-| 1M | 478.06ns | 41.55ns | 1.31us | 1.63us | 177.46ns | 2.08us | 1.59us |
+| 1 | 187.47ns | 254.84ns | 573.61ns | 476.16ns | 343.78ns | 426.58ns | 236.83ns |
+| 4 | 221.93ns | 66.80ns | 595.74ns | 516.75ns | 98.15ns | 448.33ns | 245.46ns |
+| 16 | 208.38ns | 26.71ns | 583.39ns | 488.42ns | 35.99ns | 460.65ns | 235.23ns |
+| 64 | 202.69ns | 15.60ns | 573.41ns | 511.55ns | 18.39ns | 467.28ns | 230.29ns |
+| 256 | 206.91ns | 11.95ns | 553.39ns | 484.55ns | 19.26ns | 486.31ns | 233.97ns |
+| 1k | 210.34ns | 9.80ns | 616.32ns | 511.99ns | 39.06ns | 893.08ns | 230.80ns |
+| 16k | 211.27ns | 12.32ns | 639.18ns | 523.94ns | 49.73ns | 926.64ns | 227.96ns |
+| 256k | 327.99ns | 22.74ns | 791.81ns | 833.18ns | 84.23ns | 1.48us | 262.07ns |
+| 1M | 244.23ns | 24.01ns | 747.02ns | 1.14us | 111.28ns | 1.72us | 265.36ns |
 
 
 ### Delete entities
@@ -290,15 +292,15 @@ One iteration is performed before the benchmarking starts, to exclude memory all
 
 | N | Ark | Ark (batch) | Donburi | GOKe | ggecs | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 94.23ns | 143.17ns | 227.67ns | 1.08us | 411.38ns | 109.61ns | 254.69ns |
-| 4 | 47.85ns | 39.70ns | 93.18ns | 259.69ns | 194.07ns | 56.98ns | 142.49ns |
-| 16 | 47.68ns | 14.29ns | 67.87ns | 78.04ns | 147.26ns | 47.63ns | 96.05ns |
-| 64 | 33.66ns | 6.55ns | 45.00ns | 25.42ns | 100.31ns | 38.18ns | 62.08ns |
-| 256 | 25.31ns | 4.82ns | 36.54ns | 13.78ns | 77.28ns | 32.80ns | 44.18ns |
-| 1k | 22.21ns | 3.61ns | 28.39ns | 11.11ns | 72.89ns | 27.76ns | 43.58ns |
-| 16k | 15.67ns | 3.19ns | 27.98ns | 11.98ns | 72.83ns | 28.95ns | 33.78ns |
-| 256k | 16.34ns | 3.36ns | 27.29ns | 12.72ns | 147.86ns | 52.64ns | 34.30ns |
-| 1M | 16.73ns | 3.50ns | 28.10ns | 13.60ns | 275.72ns | 74.35ns | 35.64ns |
+| 1 | 100.91ns | 160.79ns | 209.25ns | 725.85ns | 334.07ns | 118.67ns | 155.65ns |
+| 4 | 45.71ns | 43.55ns | 71.16ns | 185.78ns | 134.82ns | 48.05ns | 59.35ns |
+| 16 | 31.19ns | 13.49ns | 41.74ns | 52.90ns | 86.08ns | 29.86ns | 29.26ns |
+| 64 | 23.62ns | 5.72ns | 35.04ns | 18.18ns | 68.46ns | 28.97ns | 21.53ns |
+| 256 | 18.25ns | 3.26ns | 27.44ns | 8.96ns | 58.66ns | 26.22ns | 20.00ns |
+| 1k | 16.57ns | 2.93ns | 24.34ns | 7.94ns | 62.45ns | 23.58ns | 17.71ns |
+| 16k | 15.36ns | 2.60ns | 26.45ns | 8.98ns | 67.89ns | 25.90ns | 17.48ns |
+| 256k | 15.54ns | 3.26ns | 26.42ns | 10.45ns | 141.56ns | 53.74ns | 18.14ns |
+| 1M | 15.54ns | 3.43ns | 33.36ns | 17.89ns | 195.18ns | 73.68ns | 19.26ns |
 
 
 ### Delete large entities
@@ -311,15 +313,15 @@ One iteration is performed before the benchmarking starts, to exclude memory all
 
 | N | Ark | Ark (batch) | Donburi | ggecs | GOKe | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 159.79ns | 216.83ns | 397.73ns | 502.88ns | 1.04us | 107.37ns | 669.10ns |
-| 4 | 125.20ns | 62.50ns | 215.90ns | 307.89ns | 268.46ns | 52.73ns | 480.52ns |
-| 16 | 114.93ns | 23.00ns | 132.91ns | 231.65ns | 90.06ns | 49.28ns | 287.82ns |
-| 64 | 77.14ns | 10.79ns | 98.10ns | 146.53ns | 33.43ns | 35.30ns | 213.86ns |
-| 256 | 77.26ns | 8.11ns | 84.74ns | 127.62ns | 18.50ns | 31.10ns | 189.54ns |
-| 1k | 52.30ns | 6.64ns | 83.14ns | 105.62ns | 27.63ns | 28.63ns | 181.23ns |
-| 16k | 49.20ns | 7.62ns | 83.70ns | 117.51ns | 21.30ns | 26.48ns | 180.49ns |
-| 256k | 72.84ns | 7.71ns | 77.61ns | 254.58ns | 31.88ns | 52.12ns | 180.53ns |
-| 1M | 79.52ns | 15.11ns | 148.99ns | 446.70ns | 56.77ns | 68.81ns | 182.33ns |
+| 1 | 141.33ns | 227.58ns | 252.49ns | 485.15ns | 766.19ns | 115.71ns | 213.52ns |
+| 4 | 112.42ns | 58.50ns | 123.19ns | 212.53ns | 196.84ns | 46.71ns | 93.84ns |
+| 16 | 75.19ns | 19.13ns | 90.59ns | 127.74ns | 54.95ns | 28.07ns | 70.95ns |
+| 64 | 61.25ns | 8.26ns | 78.02ns | 108.96ns | 20.03ns | 30.63ns | 57.44ns |
+| 256 | 53.23ns | 5.09ns | 67.73ns | 92.49ns | 13.43ns | 26.28ns | 52.12ns |
+| 1k | 51.79ns | 5.60ns | 71.98ns | 98.38ns | 15.28ns | 23.14ns | 50.33ns |
+| 16k | 51.93ns | 6.77ns | 72.40ns | 115.25ns | 16.76ns | 25.49ns | 51.93ns |
+| 256k | 54.83ns | 7.87ns | 71.19ns | 202.48ns | 39.33ns | 51.72ns | 51.76ns |
+| 1M | 52.51ns | 11.63ns | 74.19ns | 247.21ns | 53.17ns | 66.03ns | 54.63ns |
 
 
 ### Create world
@@ -328,7 +330,7 @@ One iteration is performed before the benchmarking starts, to exclude memory all
 
 | N | Ark | Donburi | GOKe | ggecs | uot | Volt |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 34.07us | 3.51us | 925.95us | 276.03us | 3.43us | 23.36us |
+| 1 | 17.39us | 1.65us | 522.95us | 142.02us | 1.56us | 12.26us |
 
 
 ### Popularity
