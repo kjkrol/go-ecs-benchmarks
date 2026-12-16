@@ -18,9 +18,14 @@ func runArk(b *testing.B, n int) {
 
 	entities := make([]ecs.Entity, 0, n)
 
+	initOne := func(pos *comps.Position, vel *comps.Velocity) {
+		pos.X, pos.Y = 1, 2
+		vel.X, vel.Y = 3, 4
+	}
+
 	for b.Loop() {
 		for range n {
-			e := mapper.NewEntityFn(nil)
+			e := mapper.NewEntityFn(initOne)
 			// Just for fairness, because the others need to do that, too.
 			entities = append(entities, e)
 		}
@@ -49,8 +54,13 @@ func runArkBatched(b *testing.B, n int) {
 	mapper.NewBatchFn(n, nil)
 	world.RemoveEntities(filter.Batch(), nil)
 
+	initBatch := func(_ ecs.Entity, pos *comps.Position, vel *comps.Velocity) {
+		pos.X, pos.Y = 1, 2
+		vel.X, vel.Y = 3, 4
+	}
+
 	for b.Loop() {
-		mapper.NewBatchFn(n, nil)
+		mapper.NewBatchFn(n, initBatch)
 		b.StopTimer()
 		world.RemoveEntities(filter.Batch(), nil)
 		b.StartTimer()

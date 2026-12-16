@@ -1,6 +1,7 @@
 package query32arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 	"time"
@@ -36,6 +37,10 @@ func runGOKe(b *testing.B, n int) {
 	entities := make([]uid.UID64, 0, n)
 	factory.Create(n)
 	for factory.Next() {
+		velSlice := vel.Slice(&factory.Cursor)
+		for i := range factory.IDs {
+			velSlice[i] = comps.Velocity{X: 1, Y: 1}
+		}
 		entities = append(entities, factory.IDs...)
 	}
 
@@ -98,6 +103,9 @@ func runGOKe(b *testing.B, n int) {
 		for i := range cursor.IDs {
 			sum += posSlice[i].X + posSlice[i].Y
 		}
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

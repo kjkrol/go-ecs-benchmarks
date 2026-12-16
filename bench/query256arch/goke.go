@@ -1,6 +1,7 @@
 package query256arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 	"time"
@@ -43,6 +44,10 @@ func runGOKe(b *testing.B, n int) {
 
 	factory.Create(n)
 	for factory.Next() {
+		velSlice := vel.Slice(&factory.Cursor)
+		for i := range factory.IDs {
+			velSlice[i] = comps.Velocity{X: 1, Y: 1}
+		}
 	}
 
 	noiseEntities := make([]uid.UID64, 0, n*4)
@@ -111,6 +116,9 @@ func runGOKe(b *testing.B, n int) {
 		for i := range cursor.IDs {
 			sum += posSlice[i].X + posSlice[i].Y
 		}
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

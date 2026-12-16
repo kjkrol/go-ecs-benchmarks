@@ -1,6 +1,7 @@
 package query256arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -27,7 +28,8 @@ func runDonburi(b *testing.B, n int) {
 	extraIDs := []component.IComponentType{c1, c2, c3, c4, c5, c6, c7, c8}
 
 	for range n {
-		world.Create(position, velocity)
+		e := world.Create(position, velocity)
+		*velocity.Get(world.Entry(e)) = comps.Velocity{X: 1, Y: 1}
 	}
 
 	ids := []component.IComponentType{}
@@ -63,5 +65,8 @@ func runDonburi(b *testing.B, n int) {
 		pos := position.Get(entry)
 		sum += pos.X + pos.Y
 	})
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
+	}
 	runtime.KeepAlive(sum)
 }

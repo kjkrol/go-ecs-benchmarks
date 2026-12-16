@@ -1,6 +1,7 @@
 package query32arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -33,6 +34,7 @@ func runVolt(b *testing.B, n int) {
 		}
 
 		world.AddComponents(e, ids...)
+		*volt.GetComponent[comps.Velocity](world, e) = comps.Velocity{X: 1, Y: 1}
 		ids = ids[:0]
 	}
 
@@ -54,6 +56,9 @@ func runVolt(b *testing.B, n int) {
 	for result := range query.Foreach(nil) {
 		pos := result.A
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

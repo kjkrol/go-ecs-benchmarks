@@ -35,14 +35,11 @@ func runGOKe(b *testing.B, n int) {
 	// the cost of calling the non-inlined callback.
 	b.ResetTimer()
 	cursor := query.Cursor()
-	// All entities come from a single Factory.Create call, so they share one
-	// archetype: Seek once to establish it, then SeekH for the rest.
-	query.Seek(entities[0])
 	for range b.N {
 		for _, e := range entities {
-			query.SeekH(e)
-			pos := pos.At(cursor)
-			sum += pos.X
+			if query.SeekH(e) || query.Seek(e) {
+				sum += pos.At(cursor).X
+			}
 		}
 	}
 	b.StopTimer()

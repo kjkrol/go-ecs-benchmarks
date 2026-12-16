@@ -18,13 +18,13 @@ func runVolt(b *testing.B, n int) {
 	entities := make([]volt.EntityId, 0, n)
 	for i := 0; i < n; i++ {
 		e := world.CreateEntity()
-		volt.AddComponent(world, e, comps.Position{})
+		volt.AddComponent(world, e, comps.Position{X: 1, Y: 2})
 		entities = append(entities, e)
 	}
 
 	// Iterate once for more fairness
 	for _, e := range entities {
-		volt.AddComponent(world, e, comps.Velocity{})
+		volt.AddComponent(world, e, comps.Velocity{X: 3, Y: 4})
 	}
 	for _, e := range entities {
 		volt.RemoveComponent[comps.Velocity](world, e)
@@ -32,7 +32,7 @@ func runVolt(b *testing.B, n int) {
 
 	for b.Loop() {
 		for _, e := range entities {
-			volt.AddComponent(world, e, comps.Velocity{})
+			volt.AddComponent(world, e, comps.Velocity{X: 3, Y: 4})
 		}
 		for _, e := range entities {
 			volt.RemoveComponent[comps.Velocity](world, e)

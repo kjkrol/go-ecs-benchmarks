@@ -37,6 +37,11 @@ func runDonburi(b *testing.B, n int) {
 	for b.Loop() {
 		for range n {
 			e := world.Create(allIDs...)
+			entry := world.Entry(e)
+			for _, id := range allIDs {
+				// C1 to C10 share one layout.
+				*(*comps.C1)(entry.Component(id)) = comps.C1{X: 1, Y: 2}
+			}
 			entities = append(entities, e)
 		}
 		b.StopTimer()

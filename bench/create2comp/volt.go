@@ -17,7 +17,7 @@ func runVolt(b *testing.B, n int) {
 
 	entities := make([]volt.EntityId, 0, n)
 	for range n {
-		e, err := volt.CreateEntityWithComponents2(world, comps.Position{}, comps.Velocity{})
+		e, err := volt.CreateEntityWithComponents2(world, comps.Position{X: 1, Y: 2}, comps.Velocity{X: 3, Y: 4})
 		if err != nil {
 			panic("Volt crashed")
 		}
@@ -30,7 +30,7 @@ func runVolt(b *testing.B, n int) {
 
 	for b.Loop() {
 		for range n {
-			e, err := volt.CreateEntityWithComponents2(world, comps.Position{}, comps.Velocity{})
+			e, err := volt.CreateEntityWithComponents2(world, comps.Position{X: 1, Y: 2}, comps.Velocity{X: 3, Y: 4})
 			if err != nil {
 				panic("Volt crashed")
 			}

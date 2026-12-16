@@ -20,7 +20,7 @@ func runDonburi(b *testing.B, n int) {
 
 	// Iterate once for more fairness
 	for _, e := range entities {
-		donburi.Add(world.Entry(e), velocity, &comps.Velocity{})
+		donburi.Add(world.Entry(e), velocity, &comps.Velocity{X: 3, Y: 4})
 	}
 	for _, e := range entities {
 		donburi.Remove[comps.Velocity](world.Entry(e), velocity)
@@ -28,7 +28,7 @@ func runDonburi(b *testing.B, n int) {
 
 	for b.Loop() {
 		for _, e := range entities {
-			donburi.Add(world.Entry(e), velocity, &comps.Velocity{})
+			donburi.Add(world.Entry(e), velocity, &comps.Velocity{X: 3, Y: 4})
 		}
 		for _, e := range entities {
 			donburi.Remove[comps.Velocity](world.Entry(e), velocity)

@@ -1,6 +1,7 @@
 package query256arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -24,7 +25,10 @@ func runArche(b *testing.B, n int) {
 
 	extraIDs := []ecs.ID{c1ID, c2ID, c3ID, c4ID, c5ID, c6ID, c7ID, c8ID}
 
-	world.Batch().New(n, posID, velID)
+	newQuery := world.Batch().NewQ(n, posID, velID)
+	for newQuery.Next() {
+		*(*comps.Velocity)(newQuery.Get(velID)) = comps.Velocity{X: 1, Y: 1}
+	}
 
 	ids := []ecs.ID{}
 	for i := range n * 4 {
@@ -62,6 +66,9 @@ func runArche(b *testing.B, n int) {
 		pos := (*comps.Position)(query.Get(posID))
 		sum += pos.X + pos.Y
 	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
+	}
 	runtime.KeepAlive(sum)
 }
 
@@ -81,7 +88,10 @@ func runArcheRegistered(b *testing.B, n int) {
 
 	extraIDs := []ecs.ID{c1ID, c2ID, c3ID, c4ID, c5ID, c6ID, c7ID, c8ID}
 
-	world.Batch().New(n, posID, velID)
+	newQuery := world.Batch().NewQ(n, posID, velID)
+	for newQuery.Next() {
+		*(*comps.Velocity)(newQuery.Get(velID)) = comps.Velocity{X: 1, Y: 1}
+	}
 
 	ids := []ecs.ID{}
 	for i := range n * 4 {
@@ -119,6 +129,9 @@ func runArcheRegistered(b *testing.B, n int) {
 	for query.Next() {
 		pos := (*comps.Position)(query.Get(posID))
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

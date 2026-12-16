@@ -1,6 +1,7 @@
 package query32arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -41,7 +42,8 @@ func runGGEcs(b *testing.B, n int) {
 				ids = append(ids, id)
 			}
 		}
-		_ = world.NewEntity(ids...)
+		e := world.NewEntity(ids...)
+		*(*comps.Velocity)(world.Component(e, VelocityComponentID)) = comps.Velocity{X: 1, Y: 1}
 
 		ids = ids[:0]
 	}
@@ -66,6 +68,9 @@ func runGGEcs(b *testing.B, n int) {
 	for query.Next() {
 		pos := (*comps.Position)(query.Component(PositionComponentID))
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

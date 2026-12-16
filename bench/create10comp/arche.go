@@ -31,6 +31,10 @@ func runArche(b *testing.B, n int) {
 	for b.Loop() {
 		for range n {
 			e := world.NewEntity(ids...)
+			for _, id := range ids {
+				// C1 to C10 share one layout.
+				*(*comps.C1)(world.Get(e, id)) = comps.C1{X: 1, Y: 2}
+			}
 			// Just for fairness, because the others need to do that, too.
 			entities = append(entities, e)
 		}
@@ -70,7 +74,13 @@ func runArcheBatched(b *testing.B, n int) {
 	world.Batch().RemoveEntities(ecs.All(ids...))
 
 	for b.Loop() {
-		ecs.NewBuilder(&world, ids...).NewBatch(n)
+		query := ecs.NewBuilder(&world, ids...).NewBatchQ(n)
+		for query.Next() {
+			for _, id := range ids {
+				// C1 to C10 share one layout.
+				*(*comps.C1)(query.Get(id)) = comps.C1{X: 1, Y: 2}
+			}
+		}
 		b.StopTimer()
 		world.Batch().RemoveEntities(ecs.All(ids...))
 		b.StartTimer()

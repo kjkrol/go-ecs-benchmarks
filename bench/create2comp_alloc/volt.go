@@ -19,7 +19,7 @@ func runVolt(b *testing.B, n int) {
 
 		b.StartTimer()
 		for range n {
-			_, err := volt.CreateEntityWithComponents2(world, comps.Position{}, comps.Velocity{})
+			_, err := volt.CreateEntityWithComponents2(world, comps.Position{X: 1, Y: 2}, comps.Velocity{X: 3, Y: 4})
 			if err != nil {
 				panic("Volt crashed")
 			}

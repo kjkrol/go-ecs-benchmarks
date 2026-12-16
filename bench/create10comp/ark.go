@@ -21,9 +21,22 @@ func runArk(b *testing.B, n int) {
 
 	entities := make([]ecs.Entity, 0, n)
 
+	initOne := func(c1 *comps.C1, c2 *comps.C2, c3 *comps.C3, c4 *comps.C4, c5 *comps.C5, c6 *comps.C6, c7 *comps.C7, c8 *comps.C8, c9 *comps.C9, c10 *comps.C10) {
+		c1.X, c1.Y = 1, 2
+		c2.X, c2.Y = 1, 2
+		c3.X, c3.Y = 1, 2
+		c4.X, c4.Y = 1, 2
+		c5.X, c5.Y = 1, 2
+		c6.X, c6.Y = 1, 2
+		c7.X, c7.Y = 1, 2
+		c8.X, c8.Y = 1, 2
+		c9.X, c9.Y = 1, 2
+		c10.X, c10.Y = 1, 2
+	}
+
 	for b.Loop() {
 		for range n {
-			e := mapper.NewEntityFn(nil)
+			e := mapper.NewEntityFn(initOne)
 			// Just for fairness, because the others need to do that, too.
 			entities = append(entities, e)
 		}
@@ -55,8 +68,21 @@ func runArkBatched(b *testing.B, n int) {
 	mapper.NewBatchFn(n, nil)
 	world.RemoveEntities(filter.Batch(), nil)
 
+	initBatch := func(_ ecs.Entity, c1 *comps.C1, c2 *comps.C2, c3 *comps.C3, c4 *comps.C4, c5 *comps.C5, c6 *comps.C6, c7 *comps.C7, c8 *comps.C8, c9 *comps.C9, c10 *comps.C10) {
+		c1.X, c1.Y = 1, 2
+		c2.X, c2.Y = 1, 2
+		c3.X, c3.Y = 1, 2
+		c4.X, c4.Y = 1, 2
+		c5.X, c5.Y = 1, 2
+		c6.X, c6.Y = 1, 2
+		c7.X, c7.Y = 1, 2
+		c8.X, c8.Y = 1, 2
+		c9.X, c9.Y = 1, 2
+		c10.X, c10.Y = 1, 2
+	}
+
 	for b.Loop() {
-		mapper.NewBatchFn(n, nil)
+		mapper.NewBatchFn(n, initBatch)
 		b.StopTimer()
 		world.RemoveEntities(filter.Batch(), nil)
 		b.StartTimer()

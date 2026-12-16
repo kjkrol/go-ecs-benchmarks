@@ -21,6 +21,7 @@ func runArche(b *testing.B, n int) {
 	// Iterate once for more fairness
 	for _, e := range entities {
 		world.Add(e, ids...)
+		*(*comps.Velocity)(world.Get(e, velID)) = comps.Velocity{X: 3, Y: 4}
 	}
 	for _, e := range entities {
 		world.Remove(e, ids...)
@@ -29,6 +30,7 @@ func runArche(b *testing.B, n int) {
 	for b.Loop() {
 		for _, e := range entities {
 			world.Add(e, ids...)
+			*(*comps.Velocity)(world.Get(e, velID)) = comps.Velocity{X: 3, Y: 4}
 		}
 		for _, e := range entities {
 			world.Remove(e, ids...)
@@ -48,12 +50,19 @@ func runArcheBatched(b *testing.B, n int) {
 	filterPos := ecs.All(posID)
 	filterPosVel := ecs.All(posID, velID)
 
+	addVel := func() {
+		query := world.Batch().AddQ(&filterPos, ids...)
+		for query.Next() {
+			*(*comps.Velocity)(query.Get(velID)) = comps.Velocity{X: 3, Y: 4}
+		}
+	}
+
 	// Iterate once for more fairness
-	world.Batch().Add(&filterPos, ids...)
+	addVel()
 	world.Batch().Remove(&filterPosVel, ids...)
 
 	for b.Loop() {
-		world.Batch().Add(&filterPos, ids...)
+		addVel()
 		world.Batch().Remove(&filterPosVel, ids...)
 	}
 }

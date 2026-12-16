@@ -1,6 +1,7 @@
 package query32arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -21,6 +22,8 @@ func runArk(b *testing.B, n int) {
 
 	extraIDs := []ecs.ID{c1ID, c2ID, c3ID, c4ID, c5ID}
 
+	velMap := ecs.NewMap[comps.Velocity](world)
+
 	ids := []ecs.ID{}
 	for i := range n {
 		ids = append(ids, posID, velID)
@@ -30,7 +33,8 @@ func runArk(b *testing.B, n int) {
 				ids = append(ids, id)
 			}
 		}
-		world.Unsafe().NewEntity(ids...)
+		e := world.Unsafe().NewEntity(ids...)
+		*velMap.Get(e) = comps.Velocity{X: 1, Y: 1}
 
 		ids = ids[:0]
 	}
@@ -55,6 +59,9 @@ func runArk(b *testing.B, n int) {
 		pos, _ := query.Get()
 		sum += pos.X + pos.Y
 	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
+	}
 	runtime.KeepAlive(sum)
 }
 
@@ -71,6 +78,8 @@ func runArkTables(b *testing.B, n int) {
 
 	extraIDs := []ecs.ID{c1ID, c2ID, c3ID, c4ID, c5ID}
 
+	velMap := ecs.NewMap[comps.Velocity](world)
+
 	ids := []ecs.ID{}
 	for i := range n {
 		ids = append(ids, posID, velID)
@@ -80,7 +89,8 @@ func runArkTables(b *testing.B, n int) {
 				ids = append(ids, id)
 			}
 		}
-		world.Unsafe().NewEntity(ids...)
+		e := world.Unsafe().NewEntity(ids...)
+		*velMap.Get(e) = comps.Velocity{X: 1, Y: 1}
 
 		ids = ids[:0]
 	}
@@ -107,6 +117,9 @@ func runArkTables(b *testing.B, n int) {
 	for query.Next() {
 		pos, _ := query.Get()
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

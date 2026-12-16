@@ -36,6 +36,8 @@ func runGGEcs(b *testing.B, n int) {
 	for b.Loop() {
 		for range n {
 			e := world.NewEntity(allIDs...)
+			*(*comps.Position)(world.Component(e, PositionComponentID)) = comps.Position{X: 1, Y: 2}
+			*(*comps.Velocity)(world.Component(e, VelocityComponentID)) = comps.Velocity{X: 3, Y: 4}
 			entities = append(entities, e)
 		}
 		b.StopTimer()

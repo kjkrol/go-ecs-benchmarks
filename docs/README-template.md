@@ -11,7 +11,7 @@ Comparative benchmarks for Go Entity Component System (ECS) implementations.
 | [Ark](https://github.com/mlange-42/ark) | v0.8.4 | ![GitHub Tag](https://img.shields.io/github/v/tag/mlange-42/ark?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/mlange-42/ark?label=date) | ![Last commit](https://img.shields.io/github/last-commit/mlange-42/ark) |
 | [Donburi](https://github.com/yohamta0/donburi-ecs) | v1.15.8 | ![GitHub Tag](https://img.shields.io/github/v/tag/yohamta0/donburi-ecs?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/yohamta0/donburi-ecs?label=date) | ![Last commit](https://img.shields.io/github/last-commit/yohamta0/donburi-ecs) |
 | [go‑gameengine‑ecs](https://github.com/marioolofo/go-gameengine-ecs) | v0.9.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/marioolofo/go-gameengine-ecs?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/marioolofo/go-gameengine-ecs?label=date) | ![Last commit](https://img.shields.io/github/last-commit/marioolofo/go-gameengine-ecs) |
-| [GOKe](https://github.com/kjkrol/goke) | v3.9.1 | ![GitHub Tag](https://img.shields.io/github/v/tag/kjkrol/goke?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/kjkrol/goke?label=date) | ![Last commit](https://img.shields.io/github/last-commit/kjkrol/goke) |
+| [GOKe](https://github.com/kjkrol/goke) | v3.10.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/kjkrol/goke?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/kjkrol/goke?label=date) | ![Last commit](https://img.shields.io/github/last-commit/kjkrol/goke) |
 | [unitoftime/ecs](https://github.com/unitoftime/ecs) | v0.0.3 | ![GitHub Tag](https://img.shields.io/github/v/tag/unitoftime/ecs?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/unitoftime/ecs?label=date) | ![Last commit](https://img.shields.io/github/last-commit/unitoftime/ecs) |
 | [Volt](https://github.com/akmonengine/volt) | v1.9.0 | ![GitHub Tag](https://img.shields.io/github/v/tag/akmonengine/volt?color=blue) ![GitHub Release Date](https://img.shields.io/github/release-date/akmonengine/volt?label=date) | ![Last commit](https://img.shields.io/github/last-commit/akmonengine/volt) |
 
@@ -50,6 +50,8 @@ Note that the Y axis has logarithmic scale in all plots.
 So doubled bar or line height is not doubled time!
 
 All components used in the benchmarks have two `float64` fields.
+Where components are created or added, every candidate writes the same non-zero values into them,
+as part of the measured time.
 The initial capacity of the world is set to 1024 where this is supported.
 
 ### Query
@@ -117,7 +119,7 @@ ${random}
 
 ### Create entities
 
-- Create `N` entities with components `Position` and `Velocity`.
+- Create `N` entities with components `Position` and `Velocity`, and set their values.
 
 The operation is performed once before benchmarking,
 to exclude memory allocation, archetype creation etc.
@@ -129,7 +131,7 @@ ${create2comp}
 
 ### Create entities, allocating
 
-- Create `N` entities with components `Position` and `Velocity`.
+- Create `N` entities with components `Position` and `Velocity`, and set their values.
 
 Each round is performed on a fresh world.
 This reflects the creation of the first entities with a certain components set in your game or application.
@@ -144,7 +146,7 @@ ${create2comp_alloc}
 
 ### Create large entities
 
-- Create `N` entities with 10 components `C1`, ..., `C10`.
+- Create `N` entities with 10 components `C1`, ..., `C10`, and set their values.
 
 The operation is performed once before benchmarking,
 to exclude things like archetype creation and memory allocation.
@@ -157,7 +159,7 @@ ${create10comp}
 
 `N` entities with component `Position`.
 
-- Add `Velocity` to all entities.
+- Add `Velocity` to all entities, and set its value.
 - Remove `Velocity` from all entities.
 
 One iteration is performed before the benchmarking starts, to exclude memory allocation.
@@ -170,7 +172,7 @@ ${add_remove}
 
 `N` entities with component `Position` and 10 further components `C1`, ..., `C10`.
 
-- Add `Velocity` to all entities.
+- Add `Velocity` to all entities, and set its value.
 - Remove `Velocity` from all entities.
 
 One iteration is performed before the benchmarking starts, to exclude memory allocation.

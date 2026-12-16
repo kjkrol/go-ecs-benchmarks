@@ -1,6 +1,7 @@
 package query32arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -30,7 +31,8 @@ func runArche(b *testing.B, n int) {
 				ids = append(ids, id)
 			}
 		}
-		world.NewEntity(ids...)
+		e := world.NewEntity(ids...)
+		*(*comps.Velocity)(world.Get(e, velID)) = comps.Velocity{X: 1, Y: 1}
 
 		ids = ids[:0]
 	}
@@ -57,6 +59,9 @@ func runArche(b *testing.B, n int) {
 		pos := (*comps.Position)(query.Get(posID))
 		sum += pos.X + pos.Y
 	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
+	}
 	runtime.KeepAlive(sum)
 }
 
@@ -82,7 +87,8 @@ func runArcheRegistered(b *testing.B, n int) {
 				ids = append(ids, id)
 			}
 		}
-		world.NewEntity(ids...)
+		e := world.NewEntity(ids...)
+		*(*comps.Velocity)(world.Get(e, velID)) = comps.Velocity{X: 1, Y: 1}
 
 		ids = ids[:0]
 	}
@@ -109,6 +115,9 @@ func runArcheRegistered(b *testing.B, n int) {
 	for query.Next() {
 		pos := (*comps.Position)(query.Get(posID))
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }
