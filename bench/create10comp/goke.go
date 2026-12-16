@@ -53,9 +53,32 @@ func runGOKe(b *testing.B, n int) {
 
 	ecs.Tick(0)
 
+	cursor := &factory.Cursor
 	for b.Loop() {
 		factory.Create(n)
 		for factory.Next() {
+			s1 := c1.Slice(cursor)
+			s2 := c2.Slice(cursor)
+			s3 := c3.Slice(cursor)
+			s4 := c4.Slice(cursor)
+			s5 := c5.Slice(cursor)
+			s6 := c6.Slice(cursor)
+			s7 := c7.Slice(cursor)
+			s8 := c8.Slice(cursor)
+			s9 := c9.Slice(cursor)
+			s10 := c10.Slice(cursor)
+			for i := range cursor.IDs {
+				s1[i] = comps.C1{X: 1, Y: 2}
+				s2[i] = comps.C2{X: 1, Y: 2}
+				s3[i] = comps.C3{X: 1, Y: 2}
+				s4[i] = comps.C4{X: 1, Y: 2}
+				s5[i] = comps.C5{X: 1, Y: 2}
+				s6[i] = comps.C6{X: 1, Y: 2}
+				s7[i] = comps.C7{X: 1, Y: 2}
+				s8[i] = comps.C8{X: 1, Y: 2}
+				s9[i] = comps.C9{X: 1, Y: 2}
+				s10[i] = comps.C10{X: 1, Y: 2}
+			}
 		}
 		b.StopTimer()
 		ecs.Tick(0)

@@ -56,9 +56,18 @@ func runArche(b *testing.B, n int) {
 func runArcheBatched(b *testing.B, n int) {
 	world := ecs.NewWorld(1024)
 
-	posID := ecs.ComponentID[comps.Position](&world)
-	velID := ecs.ComponentID[comps.Velocity](&world)
-	ids := []ecs.ID{posID, velID}
+	ids := []ecs.ID{
+		ecs.ComponentID[comps.C1](&world),
+		ecs.ComponentID[comps.C2](&world),
+		ecs.ComponentID[comps.C3](&world),
+		ecs.ComponentID[comps.C4](&world),
+		ecs.ComponentID[comps.C5](&world),
+		ecs.ComponentID[comps.C6](&world),
+		ecs.ComponentID[comps.C7](&world),
+		ecs.ComponentID[comps.C8](&world),
+		ecs.ComponentID[comps.C9](&world),
+		ecs.ComponentID[comps.C10](&world),
+	}
 
 	filter := ecs.All(ids...)
 

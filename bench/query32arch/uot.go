@@ -1,6 +1,7 @@
 package query32arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -15,7 +16,7 @@ func runUot(b *testing.B, n int) {
 
 	ids := []ecs.Component{}
 	for i := range n {
-		ids = append(ids, ecs.C(comps.Position{}), ecs.C(comps.Velocity{}))
+		ids = append(ids, ecs.C(comps.Position{}), ecs.C(comps.Velocity{X: 1, Y: 1}))
 		for j, id := range extraComps {
 			m := 1 << j
 			if i&m == m {
@@ -44,5 +45,8 @@ func runUot(b *testing.B, n int) {
 	query.MapId(func(id ecs.Id, pos *comps.Position, vel *comps.Velocity) {
 		sum += pos.X + pos.Y
 	})
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
+	}
 	runtime.KeepAlive(sum)
 }

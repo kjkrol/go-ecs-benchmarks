@@ -26,13 +26,13 @@ func runVolt(b *testing.B, n int) {
 	entities := make([]volt.EntityId, 0, n)
 	for range n {
 		e, err := volt.CreateEntityWithComponents8(world,
-			comps.C1{}, comps.C2{}, comps.C3{}, comps.C4{},
-			comps.C5{}, comps.C6{}, comps.C7{}, comps.C8{},
+			comps.C1{X: 1, Y: 2}, comps.C2{X: 1, Y: 2}, comps.C3{X: 1, Y: 2}, comps.C4{X: 1, Y: 2},
+			comps.C5{X: 1, Y: 2}, comps.C6{X: 1, Y: 2}, comps.C7{X: 1, Y: 2}, comps.C8{X: 1, Y: 2},
 		)
 		if err != nil {
 			panic("Volt crashed")
 		}
-		volt.AddComponents2(world, e, comps.C9{}, comps.C10{})
+		volt.AddComponents2(world, e, comps.C9{X: 1, Y: 2}, comps.C10{X: 1, Y: 2})
 		entities = append(entities, e)
 	}
 	for _, e := range entities {
@@ -43,13 +43,13 @@ func runVolt(b *testing.B, n int) {
 	for b.Loop() {
 		for range n {
 			e, err := volt.CreateEntityWithComponents8(world,
-				comps.C1{}, comps.C2{}, comps.C3{}, comps.C4{},
-				comps.C5{}, comps.C6{}, comps.C7{}, comps.C8{},
+				comps.C1{X: 1, Y: 2}, comps.C2{X: 1, Y: 2}, comps.C3{X: 1, Y: 2}, comps.C4{X: 1, Y: 2},
+				comps.C5{X: 1, Y: 2}, comps.C6{X: 1, Y: 2}, comps.C7{X: 1, Y: 2}, comps.C8{X: 1, Y: 2},
 			)
 			if err != nil {
 				panic("Volt crashed")
 			}
-			volt.AddComponents2(world, e, comps.C9{}, comps.C10{})
+			volt.AddComponents2(world, e, comps.C9{X: 1, Y: 2}, comps.C10{X: 1, Y: 2})
 			entities = append(entities, e)
 		}
 		b.StopTimer()

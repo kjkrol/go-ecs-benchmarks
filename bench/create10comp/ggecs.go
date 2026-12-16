@@ -52,6 +52,10 @@ func runGGEcs(b *testing.B, n int) {
 	for b.Loop() {
 		for range n {
 			e := world.NewEntity(allIDs...)
+			for _, id := range allIDs {
+				// C1 to C10 share one layout.
+				*(*comps.C1)(world.Component(e, id)) = comps.C1{X: 1, Y: 2}
+			}
 			entities = append(entities, e)
 		}
 		b.StopTimer()

@@ -1,6 +1,7 @@
 package query256arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -25,7 +26,9 @@ func runArk(b *testing.B, n int) {
 	extraIDs := []ecs.ID{c1ID, c2ID, c3ID, c4ID, c5ID, c6ID, c7ID, c8ID}
 
 	mapper := ecs.NewMap2[comps.Position, comps.Velocity](world)
-	mapper.NewBatchFn(n, nil)
+	mapper.NewBatchFn(n, func(_ ecs.Entity, _ *comps.Position, vel *comps.Velocity) {
+		vel.X, vel.Y = 1, 1
+	})
 
 	ids := []ecs.ID{}
 	for i := range n * 4 {
@@ -61,6 +64,9 @@ func runArk(b *testing.B, n int) {
 		pos, _ := query.Get()
 		sum += pos.X + pos.Y
 	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
+	}
 	runtime.KeepAlive(sum)
 }
 
@@ -81,7 +87,9 @@ func runArkTables(b *testing.B, n int) {
 	extraIDs := []ecs.ID{c1ID, c2ID, c3ID, c4ID, c5ID, c6ID, c7ID, c8ID}
 
 	mapper := ecs.NewMap2[comps.Position, comps.Velocity](world)
-	mapper.NewBatchFn(n, nil)
+	mapper.NewBatchFn(n, func(_ ecs.Entity, _ *comps.Position, vel *comps.Velocity) {
+		vel.X, vel.Y = 1, 1
+	})
 
 	ids := []ecs.ID{}
 	for i := range n * 4 {
@@ -119,6 +127,9 @@ func runArkTables(b *testing.B, n int) {
 	for query.Next() {
 		pos, _ := query.Get()
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

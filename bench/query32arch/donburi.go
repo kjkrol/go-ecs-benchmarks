@@ -1,6 +1,7 @@
 package query32arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -33,7 +34,8 @@ func runDonburi(b *testing.B, n int) {
 			}
 		}
 
-		world.Create(ids...)
+		e := world.Create(ids...)
+		*velocity.Get(world.Entry(e)) = comps.Velocity{X: 1, Y: 1}
 
 		ids = ids[:0]
 	}
@@ -58,5 +60,8 @@ func runDonburi(b *testing.B, n int) {
 		pos := position.Get(entry)
 		sum += pos.X + pos.Y
 	})
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
+	}
 	runtime.KeepAlive(sum)
 }

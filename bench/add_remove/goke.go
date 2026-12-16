@@ -28,17 +28,16 @@ func runGOKe(b *testing.B, n int) {
 		entities = append(entities, posBP.IDs...)
 	}
 
-	addVel := withoutVel.NewEditorBuilder(&vel).Build()
+	addVel := withoutVel.NewValueEditorBuilder(&vel).Build()
 	delVel := withVel.NewEditorBuilder().Remove(goke.Remove[comps.Velocity]()).Build()
 
 	addSys := ecs.RegSys(goke.SystemFn{OnUpdate: func(cb *goke.CmdBuf, _ time.Duration) {
 		withoutVel.All()
 		for withoutVel.Next() {
-			buf := withoutVel.BeginMigrate(cb)
-			for _, id := range withoutVel.Cursor().IDs {
-				buf.Add(id)
+			values := cb.AddCompValue(addVel, &vel, withoutVel.ChunkSnapshot(), withoutVel.Cursor().IDs)
+			for i := range values {
+				values[i] = comps.Velocity{X: 3, Y: 4}
 			}
-			buf.Commit(addVel)
 		}
 	}})
 	delSys := ecs.RegSys(goke.SystemFn{OnUpdate: func(cb *goke.CmdBuf, _ time.Duration) {

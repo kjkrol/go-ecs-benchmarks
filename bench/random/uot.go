@@ -18,7 +18,6 @@ func runUot(b *testing.B, n int) {
 		id := world.NewId()
 		ecs.Write(world, id,
 			ecs.C(comps.Position{}),
-			ecs.C(comps.Velocity{}),
 		)
 		entities = append(entities, id)
 	}

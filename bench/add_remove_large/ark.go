@@ -24,9 +24,13 @@ func runArk(b *testing.B, n int) {
 		h *comps.C7, i *comps.C8, j *comps.C9, k *comps.C10) {
 		entities = append(entities, entity)
 	})
+	initVel := func(vel *comps.Velocity) {
+		vel.X, vel.Y = 3, 4
+	}
+
 	// Iterate once for more fairness
 	for _, e := range entities {
-		velMap.AddFn(e, nil)
+		velMap.AddFn(e, initVel)
 	}
 	for _, e := range entities {
 		velMap.Remove(e)
@@ -34,7 +38,7 @@ func runArk(b *testing.B, n int) {
 
 	for b.Loop() {
 		for _, e := range entities {
-			velMap.AddFn(e, nil)
+			velMap.AddFn(e, initVel)
 		}
 		for _, e := range entities {
 			velMap.Remove(e)
@@ -58,12 +62,16 @@ func runArkBatched(b *testing.B, n int) {
 	filterPos := ecs.NewFilter1[comps.Position](world)
 	filterPosVel := ecs.NewFilter2[comps.Position, comps.Velocity](world)
 
+	initVel := func(_ ecs.Entity, vel *comps.Velocity) {
+		vel.X, vel.Y = 3, 4
+	}
+
 	// Iterate once for more fairness
-	velMap.AddBatchFn(filterPos.Batch(), nil)
+	velMap.AddBatchFn(filterPos.Batch(), initVel)
 	velMap.RemoveBatch(filterPosVel.Batch(), nil)
 
 	for b.Loop() {
-		velMap.AddBatchFn(filterPos.Batch(), nil)
+		velMap.AddBatchFn(filterPos.Batch(), initVel)
 		velMap.RemoveBatch(filterPosVel.Batch(), nil)
 	}
 }

@@ -13,8 +13,8 @@ func runUot(b *testing.B, n int) {
 		world := ecs.NewWorld()
 
 		allIDs := []ecs.Component{
-			ecs.C(comps.Position{}),
-			ecs.C(comps.Velocity{}),
+			ecs.C(comps.Position{X: 1, Y: 2}),
+			ecs.C(comps.Velocity{X: 3, Y: 4}),
 		}
 
 		b.StartTimer()

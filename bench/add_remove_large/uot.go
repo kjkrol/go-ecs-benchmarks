@@ -16,17 +16,17 @@ func runUot(b *testing.B, n int) {
 	for i := 0; i < n; i++ {
 		id := world.NewId()
 		ecs.Write(world, id,
-			ecs.C(comps.Position{}),
-			ecs.C(comps.C1{}),
-			ecs.C(comps.C2{}),
-			ecs.C(comps.C3{}),
-			ecs.C(comps.C4{}),
-			ecs.C(comps.C5{}),
-			ecs.C(comps.C6{}),
-			ecs.C(comps.C7{}),
-			ecs.C(comps.C8{}),
-			ecs.C(comps.C9{}),
-			ecs.C(comps.C10{}),
+			ecs.C(comps.Position{X: 1, Y: 2}),
+			ecs.C(comps.C1{X: 1, Y: 2}),
+			ecs.C(comps.C2{X: 1, Y: 2}),
+			ecs.C(comps.C3{X: 1, Y: 2}),
+			ecs.C(comps.C4{X: 1, Y: 2}),
+			ecs.C(comps.C5{X: 1, Y: 2}),
+			ecs.C(comps.C6{X: 1, Y: 2}),
+			ecs.C(comps.C7{X: 1, Y: 2}),
+			ecs.C(comps.C8{X: 1, Y: 2}),
+			ecs.C(comps.C9{X: 1, Y: 2}),
+			ecs.C(comps.C10{X: 1, Y: 2}),
 		)
 		entities = append(entities, id)
 	}
@@ -34,7 +34,7 @@ func runUot(b *testing.B, n int) {
 	// Iterate once for more fairness
 	for _, e := range entities {
 		ecs.Write(world, e,
-			ecs.C(comps.Velocity{}),
+			ecs.C(comps.Velocity{X: 3, Y: 4}),
 		)
 	}
 	for _, e := range entities {
@@ -44,7 +44,7 @@ func runUot(b *testing.B, n int) {
 	for b.Loop() {
 		for _, e := range entities {
 			ecs.Write(world, e,
-				ecs.C(comps.Velocity{}),
+				ecs.C(comps.Velocity{X: 3, Y: 4}),
 			)
 		}
 		for _, e := range entities {

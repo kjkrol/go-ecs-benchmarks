@@ -1,6 +1,7 @@
 package query256arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -39,7 +40,8 @@ func runGGEcs(b *testing.B, n int) {
 	extraIDs := []ecs.ComponentID{C1ID, C2ID, C3ID, C4ID, C5ID, C6ID, C7ID, C8ID}
 
 	for range n {
-		_ = world.NewEntity(PositionComponentID, VelocityComponentID)
+		e := world.NewEntity(PositionComponentID, VelocityComponentID)
+		*(*comps.Velocity)(world.Component(e, VelocityComponentID)) = comps.Velocity{X: 1, Y: 1}
 	}
 
 	ids := []ecs.ComponentID{}
@@ -76,6 +78,9 @@ func runGGEcs(b *testing.B, n int) {
 	for query.Next() {
 		pos := (*comps.Position)(query.Component(PositionComponentID))
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

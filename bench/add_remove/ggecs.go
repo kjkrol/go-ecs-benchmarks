@@ -26,6 +26,7 @@ func runGGEcs(b *testing.B, n int) {
 	// Iterate once for more fairness
 	for _, e := range entities {
 		world.AddComponent(e, VelocityComponentID)
+		*(*comps.Velocity)(world.Component(e, VelocityComponentID)) = comps.Velocity{X: 3, Y: 4}
 	}
 	for _, e := range entities {
 		world.RemComponent(e, VelocityComponentID)
@@ -34,6 +35,7 @@ func runGGEcs(b *testing.B, n int) {
 	for b.Loop() {
 		for _, e := range entities {
 			world.AddComponent(e, VelocityComponentID)
+			*(*comps.Velocity)(world.Component(e, VelocityComponentID)) = comps.Velocity{X: 3, Y: 4}
 		}
 		for _, e := range entities {
 			world.RemComponent(e, VelocityComponentID)

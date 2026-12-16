@@ -1,6 +1,7 @@
 package query256arch
 
 import (
+	"fmt"
 	"runtime"
 	"testing"
 
@@ -24,7 +25,7 @@ func runVolt(b *testing.B, n int) {
 	extraComps := []volt.ComponentId{comps.C1Id, comps.C2Id, comps.C3Id, comps.C4Id, comps.C5Id, comps.C6Id, comps.C7Id, comps.C8Id}
 
 	for range n {
-		volt.CreateEntityWithComponents2(world, comps.Position{}, comps.Velocity{})
+		volt.CreateEntityWithComponents2(world, comps.Position{}, comps.Velocity{X: 1, Y: 1})
 	}
 
 	var ids []volt.ComponentIdConf
@@ -60,6 +61,9 @@ func runVolt(b *testing.B, n int) {
 	for result := range query.Foreach(nil) {
 		pos := result.A
 		sum += pos.X + pos.Y
+	}
+	if sum != float64(n*b.N*2) {
+		panic(fmt.Sprintf("Expected sum %d, got %.2f", n*b.N*2, sum))
 	}
 	runtime.KeepAlive(sum)
 }

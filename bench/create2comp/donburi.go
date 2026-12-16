@@ -9,10 +9,9 @@ import (
 )
 
 func runDonburi(b *testing.B, n int) {
-	allIDs := []component.IComponentType{
-		donburi.NewComponentType[comps.Position](),
-		donburi.NewComponentType[comps.Velocity](),
-	}
+	position := donburi.NewComponentType[comps.Position]()
+	velocity := donburi.NewComponentType[comps.Velocity]()
+	allIDs := []component.IComponentType{position, velocity}
 
 	world := donburi.NewWorld()
 
@@ -29,6 +28,9 @@ func runDonburi(b *testing.B, n int) {
 	for b.Loop() {
 		for range n {
 			e := world.Create(allIDs...)
+			entry := world.Entry(e)
+			*position.Get(entry) = comps.Position{X: 1, Y: 2}
+			*velocity.Get(entry) = comps.Velocity{X: 3, Y: 4}
 			entities = append(entities, e)
 		}
 		b.StopTimer()

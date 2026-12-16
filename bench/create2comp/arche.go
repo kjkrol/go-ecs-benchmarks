@@ -22,6 +22,8 @@ func runArche(b *testing.B, n int) {
 	for b.Loop() {
 		for range n {
 			e := world.NewEntity(ids...)
+			*(*comps.Position)(world.Get(e, posID)) = comps.Position{X: 1, Y: 2}
+			*(*comps.Velocity)(world.Get(e, velID)) = comps.Velocity{X: 3, Y: 4}
 			// Just for fairness, because the others need to do that, too.
 			entities = append(entities, e)
 		}
@@ -52,7 +54,11 @@ func runArcheBatched(b *testing.B, n int) {
 	world.Batch().RemoveEntities(ecs.All(ids...))
 
 	for b.Loop() {
-		ecs.NewBuilder(&world, ids...).NewBatch(n)
+		query := ecs.NewBuilder(&world, ids...).NewBatchQ(n)
+		for query.Next() {
+			*(*comps.Position)(query.Get(posID)) = comps.Position{X: 1, Y: 2}
+			*(*comps.Velocity)(query.Get(velID)) = comps.Velocity{X: 3, Y: 4}
+		}
 		b.StopTimer()
 		world.Batch().RemoveEntities(ecs.All(ids...))
 		b.StartTimer()

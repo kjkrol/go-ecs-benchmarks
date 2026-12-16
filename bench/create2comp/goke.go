@@ -45,9 +45,15 @@ func runGOKe(b *testing.B, n int) {
 
 	ecs.Tick(0)
 
+	cursor := &factory.Cursor
 	for b.Loop() {
 		factory.Create(n)
 		for factory.Next() {
+			posSlice, velSlice := pos.Slice(cursor), vel.Slice(cursor)
+			for i := range cursor.IDs {
+				posSlice[i] = comps.Position{X: 1, Y: 2}
+				velSlice[i] = comps.Velocity{X: 3, Y: 4}
+			}
 		}
 		b.StopTimer()
 		ecs.Tick(0)
